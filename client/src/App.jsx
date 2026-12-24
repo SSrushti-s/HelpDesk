@@ -15,9 +15,21 @@ export function getInitials(name = '') {
 }
 
 export default function App() {
-  const [user, setUser] = useState(() =>
-    JSON.parse(localStorage.getItem('user'))
-  );
+  const [user, setUser] = useState(() => {
+  try {
+    const storedUser = localStorage.getItem('user');
+
+    if (!storedUser || storedUser === 'undefined') {
+      return null;
+    }
+
+    return JSON.parse(storedUser);
+  } catch {
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    return null;
+  }
+});
   const location = useLocation();
 
   function login({ token, user }) {
