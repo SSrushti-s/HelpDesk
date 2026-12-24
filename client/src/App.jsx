@@ -3,16 +3,8 @@ import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import Login from './pages/Login.jsx';
 import Tickets from './pages/Tickets.jsx';
 import Ticket from './pages/Ticket.jsx';
+import { getInitials } from './utils.js';
 
-export function getInitials(name = '') {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .map((n) => n[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2) || '?';
-}
 
 export default function App() {
   const [user, setUser] = useState(() => {

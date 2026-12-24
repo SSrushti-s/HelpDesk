@@ -37,6 +37,7 @@ async function findAllowed(req) {
 const withNames = (ticket) =>
   ticket.populate('createdBy assignedTo', 'name');
 
+
 router.get('/', async (req, res) => {
   const filter = isAgent(req)
     ? {}
@@ -66,22 +67,39 @@ router.get('/', async (req, res) => {
   const page = Math.max(parseInt(req.query.page) || 1, 1);
   const limit = 10;
 
-  const [items, total] = await Promise.all([
+  const [items, total, grouped] = await Promise.all([
     Ticket.find(filter)
       .sort('-createdAt')
       .skip((page - 1) * limit)
       .limit(limit)
       .populate('createdBy assignedTo', 'name'),
 
-    Ticket.countDocuments(filter)
+    Ticket.countDocuments(filter),
+
+    Ticket.aggregate([
+      { $match: filter },
+      {
+        $group: {
+          _id: '$status',
+          n: { $sum: 1 }
+        }
+      }
+    ])
   ]);
+
+  const counts = Object.fromEntries(
+    grouped.map((g) => [g._id, g.n])
+  );
 
   res.json({
     items,
+    total,
+    counts,
     page,
     pages: Math.max(Math.ceil(total / limit), 1)
   });
 });
+
 
 router.post('/', async (req, res) => {
   const { title, description, category, priority } = req.body ?? {};

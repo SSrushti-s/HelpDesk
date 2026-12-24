@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../api.js';
-import { getInitials } from '../App.jsx';
+import { getInitials } from '../utils.js';
 
 const NEXT = {
   Open: ['In Progress'],

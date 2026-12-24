@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
-import { getInitials } from '../App.jsx';
+import { getInitials } from '../utils.js';
 
 const CATEGORIES = ['Hardware', 'Software', 'Network', 'Access', 'Other'];
 const STATUSES = ['Open', 'In Progress', 'Resolved'];
@@ -28,30 +28,28 @@ export default function Tickets({ user }) {
   const [busyCreate, setBusyCreate] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    let ignore = false;
 
-    const params = new URLSearchParams({
-      status: filters.status,
-      priority: filters.priority,
-      page: filters.page
+  useEffect(() => {
+  let ignore = false;
+
+  const params = new URLSearchParams(filters);
+
+  api('/tickets?' + params)
+    .then((d) => {
+      if (!ignore) {
+        setData(d);
+        setError('');
+      }
+    })
+    .catch((e) => {
+      if (!ignore) setError(e.message);
     });
 
-    api('/tickets?' + params)
-      .then((d) => {
-        if (!ignore) {
-          setData(d);
-          setError('');
-        }
-      })
-      .catch((e) => {
-        if (!ignore) setError(e.message);
-      });
+  return () => {
+    ignore = true;
+  };
+}, [filters]);
 
-    return () => {
-      ignore = true;
-    };
-  }, [filters.status, filters.priority, filters.page]);
 
   const setFilter = (key, value) =>
     setFilters((prev) => ({ ...prev, [key]: value, page: 1 }));
@@ -74,32 +72,13 @@ export default function Tickets({ user }) {
     }
   }
 
-  const allItems = data?.items ?? [];
-
-  const items = allItems.filter((t) => {
-    if (filters.category && t.category !== filters.category) {
-      return false;
-    }
-
-    const term = filters.q.trim().toLowerCase();
-    if (term) {
-      const matchesTitle = (t.title || '').toLowerCase().includes(term);
-      const matchesDesc = (t.description || '').toLowerCase().includes(term);
-      const matchesCat = (t.category || '').toLowerCase().includes(term);
-      const matchesId = String(t._id || '').toLowerCase().includes(term);
-      if (!matchesTitle && !matchesDesc && !matchesCat && !matchesId) {
-        return false;
-      }
-    }
-
-    return true;
-  });
+  const items = data?.items ?? [];
 
   const counts = {
-    total: data?.total ?? items.length,
-    Open: items.filter((t) => t.status === 'Open').length,
-    'In Progress': items.filter((t) => t.status === 'In Progress').length,
-    Resolved: items.filter((t) => t.status === 'Resolved').length
+    total: data?.total ?? 0,
+    Open: data?.counts?.Open ?? 0,
+    'In Progress': data?.counts?.['In Progress'] ?? 0,
+    Resolved: data?.counts?.Resolved ?? 0
   };
 
   const isFiltering = Boolean(
