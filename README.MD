@@ -2,6 +2,9 @@
 
 A full-stack MERN application for managing IT support requests. Users can create and track support tickets, while support agents can manage assignments, update ticket statuses, and communicate through comments.
 
+### Main Page
+![Dashboard](screenshots/main.png)
+
 ## Features
 
 ### Authentication
@@ -10,12 +13,18 @@ A full-stack MERN application for managing IT support requests. Users can create
 - JWT-based authentication.
 - Role-based access control for requesters and agents.
 
+### Login Page
+![Login Page](screenshots/login.png)
+
 ### Ticket Management
 - Create support tickets with a title, description, category, and priority.
 - View tickets with search and filtering.
 - Pagination for ticket listings.
 - View individual ticket details and comments.
 - Requesters can access only their own tickets.
+
+### Ticket Details
+![Ticket Details](screenshots/ticket.png)
 
 ### Agent Workflow
 - Agents can assign tickets to themselves.
@@ -26,6 +35,9 @@ A full-stack MERN application for managing IT support requests. Users can create
   - In Progress → Resolved
   - Resolved → In Progress
 - Agents can add comments to tickets.
+
+### Agent Dashboard
+![Agent Dashboard](screenshots/agent-dashboard.png)
 
 ### Ticket Categories
 - Hardware
