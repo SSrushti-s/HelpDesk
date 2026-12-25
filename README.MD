@@ -2,6 +2,8 @@
 
 **Live Demo:** https://helpdesk-rkbl.onrender.com/
 
+**Video demo:** https://drive.google.com/file/d/1pLHNvtDBjreEi7OYAgEbfmbUsZFNcun9/view?usp=sharing
+
 A full-stack MERN application for managing IT support requests. Users can create and track support tickets, while support agents can manage assignments, update ticket statuses, and communicate through comments.
 
 ## Main Page
