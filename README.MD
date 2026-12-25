@@ -284,6 +284,8 @@ AI development tools were used as coding assistants during development. Their su
 
 ### Task 1: Understanding the Express Authentication and Request Flow
 
+![Task 1](screenshots/Task-1.png)
+
 - **Tool:** Code0
 - **Prompt:** "Explain how a request passes through auth to the ticket routes."
 - **AI-generated output:** Code0 explained JWT verification, the `router.use(auth)` middleware, the `findAllowed()` authorization check, and the example flow for `GET /api/tickets/:id`.
@@ -291,7 +293,11 @@ AI development tools were used as coding assistants during development. Their su
 - **Issue identified:** Code0 incorrectly stated that ticket route handlers receive `req.user` as their first parameter. Express handlers receive `req` and `res`; authenticated user information is attached to `req.user` by the authentication middleware.
 - **Outcome:** Identified and corrected the inaccurate explanation, gaining a better understanding of JWT authentication, Express middleware, and route-level authorization.
 
+
 ### Task 2: AI-Assisted Authentication and Authorization Security Review
+
+![Task 2](screenshots/Task-2.png)
+
 
 - **Tool:** Code0
 - **Prompt:** "Review the authentication and authorization implementation in my Help Desk Tracker. Examine the JWT middleware, requester and agent permissions, and ticket access checks. Identify potential security weaknesses or missing authorization checks. Do not modify any files. Explain each finding with the relevant file and code location."
@@ -301,6 +307,9 @@ AI development tools were used as coding assistants during development. Their su
 - **Outcome:** Used the AI-generated report as a starting point for security analysis while independently evaluating its recommendations. No source files were modified during this review.
 
 ### Task 3: MongoDB and Mongoose Data Model Analysis
+
+![Task 3](screenshots/Task-3.png)
+
 
 - **Tool:** Code0
 - **Prompt:** "Analyze the MongoDB/Mongoose data models used in my Help Desk Tracker. Explain the relationships between users, tickets, and comments, the purpose of references and validation rules, and how the application retrieves related data. Do not modify any files. Suggest improvements if necessary."
